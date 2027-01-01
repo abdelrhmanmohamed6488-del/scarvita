@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إتمام الطلب | SCARVITA</title>
+<title data-en="Checkout | SCARVITA">إتمام الطلب | SCARVITA</title>
 <meta name="description" content="كمّلي طلبك من SCARVITA.">
 <!-- امسح السطر اللي تحت لما الموقع يبقى جاهز للنشر، عشان جوجل يظهره -->
 <meta name="robots" content="noindex">
@@ -12,35 +12,35 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap">
-<script src="js/motion.js?v=3"></script>
-<link rel="stylesheet" href="css/style.css?v=3">
+<script src="js/motion.js?v=4"></script>
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-page="checkout">
 <main id="main">
-<div class="sh"><h1 id="ht">إتمام الطلب</h1></div>
-<section class="band" style="padding-top:36px"><div id="none" hidden><p class="empty">السلة فاضية، اختاري طرحة الأول.</p><a class="btn" href="shop.html">شوفي الطرح</a></div>
-<div class="co" id="co"><details class="sum" id="sd" open><summary><span>ملخص الطلب</span><strong id="s2"></strong></summary><h2>طلبك</h2><div id="sf"></div><ul class="lines" id="sl"></ul><p class="tot sm"><span>المنتجات</span><span id="ss"></span></p><p class="tot sm"><span>الشحن</span><span id="sh"></span></p><p class="tot"><span>الإجمالي</span><strong id="st"></strong></p></details>
+<div class="sh"><h1 id="ht" data-en="Checkout">إتمام الطلب</h1></div>
+<section class="band" style="padding-top:36px"><div id="none" hidden><p class="empty" data-en="Your cart is empty. Pick a scarf first.">السلة فاضية، اختاري طرحة الأول.</p><a class="btn" href="shop.html" data-en="Shop scarves">شوفي الطرح</a></div>
+<div class="co" id="co"><details class="sum" id="sd" open><summary><span data-en="Order summary">ملخص الطلب</span><strong id="s2"></strong></summary><h2 data-en="Your order">طلبك</h2><div id="sf"></div><ul class="lines" id="sl"></ul><p class="tot sm"><span data-en="Subtotal">المنتجات</span><span id="ss"></span></p><p class="tot sm"><span data-en="Delivery">الشحن</span><span id="sh"></span></p><p class="tot"><span data-en="Total">الإجمالي</span><strong id="st"></strong></p></details>
 <form id="form">
-<h2 class="w">بياناتك</h2>
-<div class="f w"><input id="name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="80"><label for="name">الاسم بالكامل</label></div>
-<div class="f"><input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="20"><label for="phone">الموبايل</label></div>
-<div class="f"><input id="phone2" name="phone2" type="tel" dir="ltr" inputmode="tel" placeholder=" " maxlength="20"><label for="phone2">رقم تاني (لو فيه)</label></div>
-<div class="f w"><input id="email" name="email" type="email" dir="ltr" autocomplete="email" placeholder=" " required maxlength="120"><label for="email">الإيميل (Gmail أو غيره)</label></div>
-<h2 class="w">عنوان التوصيل</h2>
-<div class="f up"><select id="gov" name="gov" required><option value="">اختاري</option></select><label for="gov">المحافظة</label></div>
-<div class="f"><input id="city" name="city" type="text" autocomplete="address-level2" placeholder=" " required maxlength="60"><label for="city">المدينة أو المنطقة</label></div>
-<div class="f w"><textarea id="address" name="address" autocomplete="street-address" placeholder=" " required maxlength="300" aria-describedby="ah"></textarea><label for="address">العنوان بالتفصيل</label><small id="ah">الشارع، رقم العمارة، الدور، الشقة، وعلامة مميزة.</small></div>
-<div class="f w"><textarea id="notes" name="notes" placeholder=" " maxlength="300"></textarea><label for="notes">ملاحظات (لو فيه)</label></div>
-<h2 class="w">الشحن</h2>
-<div class="w pay"><span><b>توصيل لحد البيت</b><small id="ex"></small></span><strong id="sm"></strong></div>
-<h2 class="w">طريقة الدفع</h2>
-<label class="w pay"><input type="radio" name="pay" value="cod" checked required><span><b>الدفع عند الاستلام</b><small>ادفعي كاش للمندوب لما الطلب يوصلك.</small></span></label>
+<h2 class="w" data-en="Your details">بياناتك</h2>
+<div class="f w"><input id="name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="80"><label for="name" data-en="Full name">الاسم بالكامل</label></div>
+<div class="f"><input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="20"><label for="phone" data-en="Mobile">الموبايل</label></div>
+<div class="f"><input id="phone2" name="phone2" type="tel" dir="ltr" inputmode="tel" placeholder=" " maxlength="20"><label for="phone2" data-en="Second number (optional)">رقم تاني (لو فيه)</label></div>
+<div class="f w"><input id="email" name="email" type="email" dir="ltr" autocomplete="email" placeholder=" " required maxlength="120"><label for="email" data-en="Email">الإيميل (Gmail أو غيره)</label></div>
+<h2 class="w" data-en="Delivery address">عنوان التوصيل</h2>
+<div class="f up"><select id="gov" name="gov" required><option value="" data-en="Choose">اختاري</option></select><label for="gov" data-en="Governorate">المحافظة</label></div>
+<div class="f"><input id="city" name="city" type="text" autocomplete="address-level2" placeholder=" " required maxlength="60"><label for="city" data-en="City or area">المدينة أو المنطقة</label></div>
+<div class="f w"><textarea id="address" name="address" autocomplete="street-address" placeholder=" " required maxlength="300" aria-describedby="ah"></textarea><label for="address" data-en="Full address">العنوان بالتفصيل</label><small id="ah" data-en="Street, building, floor, flat and a landmark.">الشارع، رقم العمارة، الدور، الشقة، وعلامة مميزة.</small></div>
+<div class="f w"><textarea id="notes" name="notes" placeholder=" " maxlength="300"></textarea><label for="notes" data-en="Notes (optional)">ملاحظات (لو فيه)</label></div>
+<h2 class="w" data-en="Delivery">الشحن</h2>
+<div class="w pay"><span><b data-en="Home delivery">توصيل لحد البيت</b><small id="ex"></small></span><strong id="sm"></strong></div>
+<h2 class="w" data-en="Payment">طريقة الدفع</h2>
+<label class="w pay"><input type="radio" name="pay" value="cod" checked required><span><b data-en="Cash on delivery">الدفع عند الاستلام</b><small data-en="Pay the courier in cash when your order arrives.">ادفعي كاش للمندوب لما الطلب يوصلك.</small></span></label>
 <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="w"><p id="err" role="alert" hidden></p><button class="btn" id="send">أكّدي الطلب</button></div></form></div>
+<div class="w"><p id="err" role="alert" hidden></p><button class="btn" id="send" data-en="Place order">أكّدي الطلب</button></div></form></div>
 <div id="done" tabindex="-1" hidden></div></section>
 </main>
-<script src="js/data.js?v=3"></script>
-<script src="js/site.js?v=3"></script>
-<script src="js/checkout.js?v=3"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/site.js?v=4"></script>
+<script src="js/checkout.js?v=4"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCARVITA | طرح شيفون وقطن وكريب وساتان</title>
+<title data-en="SCARVITA | Chiffon, cotton, crepe and satin scarves">SCARVITA | طرح شيفون وقطن وكريب وساتان</title>
 <meta name="description" content="طرح سادة ومطبوعة من SCARVITA. اختاري اللون والخامة واطلبي أونلاين.">
 <!-- امسح السطر اللي تحت لما الموقع يبقى جاهز للنشر، عشان جوجل يظهره -->
 <meta name="robots" content="noindex">
@@ -12,25 +12,27 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap">
-<script src="js/motion.js?v=3"></script>
-<link rel="stylesheet" href="css/style.css?v=3">
+<script src="js/motion.js?v=4"></script>
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-page="home">
 <main id="main">
-<section class="hero"><div class="hm"><picture><source media="(max-width:760px)" srcset="video/hero-m.webp"><img src="video/hero.webp" alt="موديل بطرحة وردي هادي وبليزر فاتح والمدينة وراها" width="1600" height="900" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-<div class="t"><h1><span class="ln"><span>طرح بألوان</span></span> <span class="ln"><span>تليق على كل يوم</span></span></h1><p>شيفون وقطن وكريب وساتان. اختاري لونك، وادفعي لما يوصلك.</p><div class="cta"><a class="btn w" href="shop.html">شوفي الطرح</a><button class="mot" data-motion></button></div></div>
+<section class="hero"><div class="hm"><picture><source media="(max-width:760px)" srcset="video/hero-m.webp"><img src="video/hero.webp" data-en-alt="Model in a soft pink scarf and light blazer with the city behind her" alt="موديل بطرحة وردي هادي وبليزر فاتح والمدينة وراها" width="1600" height="900" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<div class="t"><h1><span class="ln"><span data-en="Scarves in colours">طرح بألوان</span></span> <span class="ln"><span data-en="for every day">تليق على كل يوم</span></span></h1><p data-en="Chiffon, cotton, crepe and satin. Choose your colour and pay when it arrives.">شيفون وقطن وكريب وساتان. اختاري لونك، وادفعي لما يوصلك.</p><div class="cta"><a class="btn w" href="shop.html" data-en="Shop scarves">شوفي الطرح</a><a class="btn gl" href="#pick" data-en="Find your colour">دوّري على لونك</a></div></div>
 <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 0 480 0 760 46S1220 90 1440 28V91H0Z"/></svg></section>
-<section class="band sts"><div class="head"><h2>دوّري على لونك</h2><a href="shop.html">كل الألوان</a></div><div class="strips" id="strips"></div></section>
-<section id="look" aria-label="طرح على موديلز"><div class="stage"></div></section>
-<section class="band"><div class="head"><h2>من المجموعة</h2><a href="shop.html">كل الطرح</a></div><div class="grid" id="new"></div></section>
-<section class="band rl"><div class="head"><h2>شوفيها وهي بتتحرك</h2></div><div class="reels" id="reels"></div></section>
-<section class="box"><img src="img/box.webp" alt="علبة SCARVITA البينك بشباك بيبيّن الطرحة" width="1180" height="1360" loading="lazy"><div><h2>هدية من غير تغليف</h2><p>علبة SCARVITA ليها يد وشباك بيبيّن الطرحة من جوه، فهي جاهزة تتقدم زي ما هي.</p><a class="btn" href="shop.html?type=print">اختاري هدية</a></div></section>
-<section class="band" id="fabrics"><div class="head"><h2>أنهي خامة تناسبك؟</h2></div><div class="fab" id="fab"></div></section>
+<section class="band"><div class="head"><h2 data-en="Shop by category">تسوّقي حسب القسم</h2></div><div class="cats" id="cats"></div></section>
+<section class="pick" id="pick"></section>
+<section id="look" data-en-label="Scarves worn by models" aria-label="طرح على موديلز"><div class="stage"></div></section>
+<section class="band"><div class="head"><h2 data-en="From the collection">من المجموعة</h2><a href="shop.html" data-en="All scarves">كل الطرح</a></div><div class="grid" id="new"></div></section>
+<section class="band rl"><div class="head"><h2 data-en="See it move">شوفيها وهي بتتحرك</h2></div><div class="reels" id="reels"></div></section>
+<section class="band ex"><div class="head"><h2 data-en="Undercaps and accessories">بندانات وإكسسوارات</h2><a href="shop.html?cat=acc" data-en="All accessories">كل الإكسسوارات</a></div><div class="grid" id="extra"></div></section>
+<section class="box"><img src="img/box.webp" data-en-alt="Pink SCARVITA box with a window showing the scarf" alt="علبة SCARVITA البينك بشباك بيبيّن الطرحة" width="1180" height="1360" loading="lazy"><div><h2 data-en="A gift, already wrapped">هدية من غير تغليف</h2><p data-en="The SCARVITA box has a handle and a window that shows the scarf inside, so it is ready to give as it is.">علبة SCARVITA ليها يد وشباك بيبيّن الطرحة من جوه، فهي جاهزة تتقدم زي ما هي.</p><a class="btn" href="shop.html?type=print" data-en="Choose a gift">اختاري هدية</a></div></section>
+<section class="band" id="fabrics"><div class="head"><h2 data-en="Which fabric suits you?">أنهي خامة تناسبك؟</h2></div><div class="fab" id="fab"></div></section>
 </main>
-<script src="js/data.js?v=3"></script>
-<script src="js/site.js?v=3"></script>
-<script src="js/home.js?v=3"></script>
-<script src="js/silk.js?v=3"></script>
-<script src="js/look.js?v=3"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/site.js?v=4"></script>
+<script src="js/home.js?v=4"></script>
+<script src="js/silk.js?v=4"></script>
+<script src="js/look.js?v=4"></script>
 </body>
 </html>
