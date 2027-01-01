@@ -12,22 +12,25 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=2">
+<script src="js/motion.js?v=3"></script>
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body data-page="home">
 <main id="main">
-<section class="hero"><div class="t"><h1>طرح بألوان تليق على كل يوم</h1><p>شيفون وقطن وكريب وساتان، سادة ومطبوعة. اختاري لونك واطلبي من مكانك.</p><a class="btn" href="shop.html">شوفي الطرح</a></div>
-<img src="img/hero.webp" alt="علبة SCARVITA وحواليها طرح مطوية وطرحة مطبوعة ملفوفة على مانيكان" width="1254" height="1254" fetchpriority="high">
+<section class="hero"><div class="hm"><picture><source media="(max-width:760px)" srcset="video/hero-m.webp"><img src="video/hero.webp" alt="موديل بطرحة وردي هادي وبليزر فاتح والمدينة وراها" width="1600" height="900" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<div class="t"><h1><span class="ln"><span>طرح بألوان</span></span> <span class="ln"><span>تليق على كل يوم</span></span></h1><p>شيفون وقطن وكريب وساتان. اختاري لونك، وادفعي لما يوصلك.</p><div class="cta"><a class="btn w" href="shop.html">شوفي الطرح</a><button class="mot" data-motion></button></div></div>
 <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 0 480 0 760 46S1220 90 1440 28V91H0Z"/></svg></section>
-<section class="band"><div class="head"><h2>دوّري على لونك</h2><a href="shop.html">كل الألوان</a></div><div class="strips" id="strips"></div></section>
+<section class="band sts"><div class="head"><h2>دوّري على لونك</h2><a href="shop.html">كل الألوان</a></div><div class="strips" id="strips"></div></section>
 <section id="look" aria-label="طرح على موديلز"><div class="stage"></div></section>
 <section class="band"><div class="head"><h2>من المجموعة</h2><a href="shop.html">كل الطرح</a></div><div class="grid" id="new"></div></section>
+<section class="band rl"><div class="head"><h2>شوفيها وهي بتتحرك</h2></div><div class="reels" id="reels"></div></section>
 <section class="box"><img src="img/box.webp" alt="علبة SCARVITA البينك بشباك بيبيّن الطرحة" width="1180" height="1360" loading="lazy"><div><h2>هدية من غير تغليف</h2><p>علبة SCARVITA ليها يد وشباك بيبيّن الطرحة من جوه، فهي جاهزة تتقدم زي ما هي.</p><a class="btn" href="shop.html?type=print">اختاري هدية</a></div></section>
 <section class="band" id="fabrics"><div class="head"><h2>أنهي خامة تناسبك؟</h2></div><div class="fab" id="fab"></div></section>
 </main>
-<script src="js/data.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
-<script src="js/home.js?v=2"></script>
-<script src="js/look.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/site.js?v=3"></script>
+<script src="js/home.js?v=3"></script>
+<script src="js/silk.js?v=3"></script>
+<script src="js/look.js?v=3"></script>
 </body>
 </html>
