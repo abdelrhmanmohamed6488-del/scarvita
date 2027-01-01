@@ -1,13 +1,13 @@
-/* مفتاح الحركة للموقع كله. بيتحمل في الهيد قبل ما الصفحة تترسم.
-   اللي مقفّل الحركة في جهازه بيشوف الموقع ثابت، ويقدر يشغّلها من زرار "شغّل الحركة". */
-window.Motion = (() => {
-  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let s = null; try { s = localStorage.getItem("scarvita-motion"); } catch { }
-  const M = {
-    on: s === null ? !calm.matches : s === "1",
-    set(v) { M.on = v; try { localStorage.setItem("scarvita-motion", v ? "1" : "0"); } catch { } root.classList.toggle("motion", v); document.dispatchEvent(new Event("motion")); }
-  };
-  root.classList.toggle("motion", M.on);
-  for (const ev of ["pagereveal", "pageswap"]) addEventListener(ev, e => { if (e.viewTransition && !M.on) e.viewTransition.skipTransition(); });
-  return M;
-})();
+/* بيتحمل في الهيد قبل ما الصفحة تترسم: اللغة والحركة.
+   الحركة شغالة دايماً. اللغة عربي، ولو اختارت إنجليزي بنفتكرها. */
+window.EN = (() => { try { return localStorage.getItem("scarvita-lang") === "en"; } catch { return false; } })();
+window.T = (ar, en) => EN ? en : ar;
+window.Motion = { on: true };
+{
+  const r = document.documentElement; r.classList.add("motion");
+  if (EN) {
+    r.lang = "en"; r.dir = "ltr"; r.classList.add("wait");   // الصفحة بتظهر بعد الترجمة (site.js)
+    setTimeout(() => r.classList.remove("wait"), 3000);
+    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">`);
+  }
+}
