@@ -12,18 +12,32 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body data-page="checkout">
 <main id="main">
-<div class="sh"><h1>كمّلي طلبك</h1></div>
+<div class="sh"><h1 id="ht">إتمام الطلب</h1></div>
 <section class="band" style="padding-top:36px"><div id="none" hidden><p class="empty">السلة فاضية، اختاري طرحة الأول.</p><a class="btn" href="shop.html">شوفي الطرح</a></div>
-<div class="co" id="co"><form id="form"><div><label for="name">الاسم</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"></div><div><label for="phone">الموبايل</label><input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" required pattern="[0-9+ ]{8,18}" title="رقم موبايل بالأرقام الإنجليزية"></div><div class="w"><label for="city">المحافظة أو المدينة</label><input id="city" name="city" type="text" autocomplete="address-level1" required maxlength="60"></div><div class="w"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" autocomplete="street-address" required maxlength="300"></textarea></div><div class="w"><label for="notes">ملاحظات <small>(لو فيه)</small></label><textarea id="notes" name="notes" maxlength="300"></textarea></div><div class="w"><button class="btn">ابعتي الطلب على واتساب</button></div></form>
-<aside class="sum"><h2>طلبك</h2><ul class="lines" id="sl"></ul><p class="tot"><span>الإجمالي</span><strong id="st"></strong></p><small>الشحن بيتحدد مع المحل على واتساب.</small></aside>
-<div id="done" role="status" hidden><p id="dmsg"></p><textarea id="msg" readonly aria-label="نص الطلب"></textarea><button class="btn" id="copy" type="button">انسخي الرسالة</button></div></div></section>
+<div class="co" id="co"><form id="form">
+<h2 class="w">بياناتك</h2>
+<div class="w"><label for="name">الاسم بالكامل</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
+<div><label for="phone">الموبايل</label><input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required maxlength="20"></div>
+<div><label for="phone2">رقم تاني <small>(لو فيه)</small></label><input id="phone2" name="phone2" type="tel" dir="ltr" inputmode="tel" maxlength="20"></div>
+<div class="w"><label for="email">الإيميل (Gmail أو غيره)</label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@gmail.com" required maxlength="120"></div>
+<h2 class="w">عنوان التوصيل</h2>
+<div><label for="gov">المحافظة</label><select id="gov" name="gov" required><option value="">اختاري</option></select></div>
+<div><label for="city">المدينة أو المنطقة</label><input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="60"></div>
+<div class="w"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة" required maxlength="300"></textarea></div>
+<div class="w"><label for="notes">ملاحظات <small>(لو فيه)</small></label><textarea id="notes" name="notes" maxlength="300"></textarea></div>
+<h2 class="w">طريقة الدفع</h2>
+<label class="w pay"><input type="radio" name="pay" value="cod" checked required><span><b>الدفع عند الاستلام</b><small>ادفعي كاش للمندوب لما الطلب يوصلك.</small></span></label>
+<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="w"><p id="err" role="alert" hidden></p><button class="btn" id="send">أكّدي الطلب</button></div></form>
+<aside class="sum"><h2>طلبك</h2><ul class="lines" id="sl"></ul><p class="tot sm"><span>المنتجات</span><span id="ss"></span></p><p class="tot sm"><span>الشحن</span><span id="sh"></span></p><p class="tot"><span>الإجمالي</span><strong id="st"></strong></p></aside></div>
+<div id="done" tabindex="-1" hidden></div></section>
 </main>
-<script src="js/data.js"></script>
-<script src="js/site.js"></script>
-<script src="js/checkout.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/checkout.js?v=2"></script>
 </body>
 </html>
