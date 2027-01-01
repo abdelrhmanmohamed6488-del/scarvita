@@ -1,0 +1,52 @@
+/* ============================================================
+   ملف بيانات المتجر: كل الأسعار والمنتجات والأرقام بتتعدل من هنا
+   ============================================================ */
+const SHOP = {
+  demo: true,            // خليها false لما البضاعة الحقيقية تنزل (بتشيل شريط "نسخة تجريبية")
+  whatsapp: "",          // رقم الواتساب بكود الدولة من غير + ، مثال: 201000000000
+  instagram: "",         // لينك صفحة انستجرام كامل
+  currency: "جنيه"
+};
+
+const FABRICS = {
+  chiffon: { name: "شيفون", note: "خفيف وبينزل بطيات ناعمة. شفاف شوية، فالأحسن تحته بندانة.", img: "chiffon-sky" },
+  cotton:  { name: "قطن",   note: "ناعم وبيتنفس وبيثبت من غير دبابيس كتير. مناسب للشغل والجامعة.", img: "cotton-sand" },
+  crepe:   { name: "كريب",  note: "ملمسه محبب فمابيتزحلقش، وسطحه مطفي مش بيلمع.", img: "crepe-wine" },
+  satin:   { name: "ساتان", note: "لمعة هادية ونزلة تقيلة. للمناسبات والسهرات.", img: "satin-champagne" }
+};
+
+const COLORS = {
+  pink: "وردي", red: "نبيتي", purple: "موف", blue: "أزرق", green: "أخضر", beige: "بيج وعاجي", dark: "أسود ورمادي"
+};
+
+/* كل لون له صورتين في img/p باسم  <img>-a.webp  (القماش)  و  <img>-b.webp  (الطرحة كاملة)
+   عشان تحط صورك: سمّيها بنفس الاسم وبدّلها مكانها، أو غيّر قيمة img هنا. */
+const PRODUCTS = [
+  { id: "sakura", name: "طرحة ساكورا", fabric: "chiffon", print: true, price: 320, size: "180 × 70 سم", isNew: true,
+    desc: "ورد كبير بألوان مائية وفروع خضرا، نفس نقشة علبة SCARVITA.",
+    colors: [ { name: "عاجي", family: "beige", img: "sakura-ivory" }, { name: "وردي", family: "pink", img: "sakura-rose" } ] },
+  { id: "andalus", name: "طرحة أندلس", fabric: "satin", print: true, price: 380, size: "90 × 90 سم", isNew: true,
+    desc: "ورد متفرق بإطار غامق على الحرف. الإطار بيبان حلو لما تتلف على الكتف.",
+    colors: [ { name: "أزرق", family: "blue", img: "andalus-blue" }, { name: "نبيتي", family: "red", img: "andalus-wine" } ] },
+  { id: "chiffon-plain", name: "شيفون سادة", fabric: "chiffon", print: false, price: 190, size: "180 × 70 سم",
+    desc: "الطرحة الأساسية اللي بتمشي مع كل حاجة، بخمس ألوان.",
+    colors: [ { name: "وردي", family: "pink", img: "chiffon-rose" }, { name: "عاجي", family: "beige", img: "chiffon-ivory" }, { name: "زيتي فاتح", family: "green", img: "chiffon-sage" }, { name: "سماوي", family: "blue", img: "chiffon-sky" }, { name: "موف", family: "purple", img: "chiffon-mauve" } ] },
+  { id: "satin-plain", name: "ساتان سهرة", fabric: "satin", print: false, price: 290, size: "180 × 70 سم",
+    desc: "ساتان سادة بلمعة هادية للمناسبات.",
+    colors: [ { name: "زمردي", family: "green", img: "satin-emerald" }, { name: "شامبين", family: "beige", img: "satin-champagne" }, { name: "وردي", family: "pink", img: "satin-rose" } ] },
+  { id: "garden", name: "طرحة جنينة", fabric: "cotton", print: true, price: 260, size: "180 × 70 سم", isNew: true,
+    desc: "ورد صغير على أرضية فاتحة، خفيفة على العين وسهلة التنسيق.",
+    colors: [ { name: "ليلكي", family: "purple", img: "garden-lilac" }, { name: "وردي", family: "pink", img: "garden-pink" } ] },
+  { id: "cotton-plain", name: "قطن يومي", fabric: "cotton", print: false, price: 170, size: "180 × 80 سم",
+    desc: "قطن سادة مريح لليوم الطويل.",
+    colors: [ { name: "توتي", family: "red", img: "cotton-berry" }, { name: "رملي", family: "beige", img: "cotton-sand" }, { name: "رمادي", family: "dark", img: "cotton-grey" }, { name: "أسود", family: "dark", img: "cotton-black" } ] },
+  { id: "dots", name: "كريب منقط", fabric: "crepe", print: true, price: 240, size: "180 × 70 سم",
+    desc: "نقط صغيرة على كريب مطفي.",
+    colors: [ { name: "كحلي", family: "blue", img: "dots-navy" }, { name: "وردي", family: "pink", img: "dots-rose" } ] },
+  { id: "crepe-plain", name: "كريب سادة", fabric: "crepe", print: false, price: 210, size: "180 × 70 سم",
+    desc: "كريب ثابت على الراس ومناسب للشغل.",
+    colors: [ { name: "نبيتي", family: "red", img: "crepe-wine" }, { name: "كحلي", family: "blue", img: "crepe-navy" }, { name: "بينك هادي", family: "pink", img: "crepe-blush" } ] },
+  { id: "stripe", name: "قطن مقلم", fabric: "cotton", print: true, price: 230, size: "180 × 80 سم",
+    desc: "خطوط عريضة ورفيعة على أرضية عاجي.",
+    colors: [ { name: "سماوي", family: "blue", img: "stripe-sky" }, { name: "وردي", family: "pink", img: "stripe-blush" } ] }
+];
