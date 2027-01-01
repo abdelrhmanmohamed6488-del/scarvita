@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام الطلب | SCARVITA</title>
+<meta name="description" content="كمّلي طلبك من SCARVITA.">
+<!-- امسح السطر اللي تحت لما الموقع يبقى جاهز للنشر، عشان جوجل يظهره -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f18ca0">
+<meta property="og:title" content="إتمام الطلب | SCARVITA"><meta property="og:description" content="كمّلي طلبك من SCARVITA.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+<main id="main">
+<div class="sh"><h1>كمّلي طلبك</h1></div>
+<section class="band" style="padding-top:36px"><div id="none" hidden><p class="empty">السلة فاضية، اختاري طرحة الأول.</p><a class="btn" href="shop.html">شوفي الطرح</a></div>
+<div class="co" id="co"><form id="form"><div><label for="name">الاسم</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"></div><div><label for="phone">الموبايل</label><input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" required pattern="[0-9+ ]{8,18}" title="رقم موبايل بالأرقام الإنجليزية"></div><div class="w"><label for="city">المحافظة أو المدينة</label><input id="city" name="city" type="text" autocomplete="address-level1" required maxlength="60"></div><div class="w"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" autocomplete="street-address" required maxlength="300"></textarea></div><div class="w"><label for="notes">ملاحظات <small>(لو فيه)</small></label><textarea id="notes" name="notes" maxlength="300"></textarea></div><div class="w"><button class="btn">ابعتي الطلب على واتساب</button></div></form>
+<aside class="sum"><h2>طلبك</h2><ul class="lines" id="sl"></ul><p class="tot"><span>الإجمالي</span><strong id="st"></strong></p><small>الشحن بيتحدد مع المحل على واتساب.</small></aside>
+<div id="done" role="status" hidden><p id="dmsg"></p><textarea id="msg" readonly aria-label="نص الطلب"></textarea><button class="btn" id="copy" type="button">انسخي الرسالة</button></div></div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
