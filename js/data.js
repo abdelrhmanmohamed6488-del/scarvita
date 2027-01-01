@@ -6,6 +6,8 @@ const SHOP = {
   whatsapp: "",          // رقم الواتساب بكود الدولة من غير + ، مثال: 201000000000
   instagram: "",         // لينك صفحة انستجرام كامل
   orderUrl: "",          // لينك استقبال الطلبات من Google Apps Script (الكود في gmail/Code.gs)
+  freeFrom: 600,         // شحن مجاني لو المنتجات وصلت للمبلغ ده. رقم مؤقت، و 0 يعني مقفول
+  exchange: "استبدال خلال 14 يوم من الاستلام، والطرحة بحالتها من غير استخدام.",  // نص مؤقت لحد ما تحددوا السياسة
   currency: "جنيه"
 };
 
@@ -18,11 +20,12 @@ const SHIPPING = {
   "البحر الأحمر": 60, "الوادي الجديد": 60, "مطروح": 60, "شمال سيناء": 60, "جنوب سيناء": 60
 };
 
+/* sheer شفافية، weight سُمك، grip ثبات: من 1 لـ 5. تقديرات مؤقتة للخامة عموماً، راجعها على القماش الحقيقي */
 const FABRICS = {
-  chiffon: { name: "شيفون", note: "خفيف وبينزل بطيات ناعمة. شفاف شوية، فالأحسن تحته بندانة.", img: "chiffon-sky" },
-  cotton:  { name: "قطن",   note: "ناعم وبيتنفس وبيثبت من غير دبابيس كتير. مناسب للشغل والجامعة.", img: "cotton-sand" },
-  crepe:   { name: "كريب",  note: "ملمسه محبب فمابيتزحلقش، وسطحه مطفي مش بيلمع.", img: "crepe-wine" },
-  satin:   { name: "ساتان", note: "لمعة هادية ونزلة تقيلة. للمناسبات والسهرات.", img: "satin-champagne" }
+  chiffon: { name: "شيفون", note: "خفيف وبينزل بطيات ناعمة. شفاف شوية، فالأحسن تحته بندانة.", img: "chiffon-sky", sheer: 4, weight: 1, grip: 2, under: "الأحسن تلبسي تحتها بندانة", care: "غسيل يدوي بمية باردة وتنشر من غير عصر. المكواة على أقل حرارة." },
+  cotton:  { name: "قطن",   note: "ناعم وبيتنفس وبيثبت من غير دبابيس كتير. مناسب للشغل والجامعة.", img: "cotton-sand", sheer: 1, weight: 3, grip: 5, under: "مش محتاجة بندانة", care: "غسالة على برنامج هادي بمية باردة. المكواة على حرارة متوسطة." },
+  crepe:   { name: "كريب",  note: "ملمسه محبب فمابيتزحلقش، وسطحه مطفي مش بيلمع.", img: "crepe-wine", sheer: 2, weight: 3, grip: 4, under: "البندانة اختيارية", care: "غسيل يدوي أو برنامج هادي. المكواة على حرارة هادية من الضهر." },
+  satin:   { name: "ساتان", note: "لمعة هادية ونزلة تقيلة. للمناسبات والسهرات.", img: "satin-champagne", sheer: 1, weight: 4, grip: 1, under: "الأحسن تلبسي تحتها بندانة عشان ماتتزحلقش", care: "غسيل يدوي بمية باردة لوحدها. المكواة من الضهر على أقل حرارة." }
 };
 
 const COLORS = {
@@ -40,22 +43,22 @@ const PRODUCTS = [
     colors: [ { name: "أزرق", family: "blue", img: "andalus-blue" }, { name: "نبيتي", family: "red", img: "andalus-wine" } ] },
   { id: "chiffon-plain", name: "شيفون سادة", fabric: "chiffon", print: false, price: 190, size: "180 × 70 سم",
     desc: "الطرحة الأساسية اللي بتمشي مع كل حاجة، بخمس ألوان.",
-    colors: [ { name: "وردي", family: "pink", img: "chiffon-rose" }, { name: "عاجي", family: "beige", img: "chiffon-ivory" }, { name: "زيتي فاتح", family: "green", img: "chiffon-sage" }, { name: "سماوي", family: "blue", img: "chiffon-sky" }, { name: "موف", family: "purple", img: "chiffon-mauve" } ] },
+    colors: [ { name: "وردي", family: "pink", img: "chiffon-rose" }, { name: "عاجي", family: "beige", img: "chiffon-ivory" }, { name: "زيتي فاتح", family: "green", img: "chiffon-sage" }, { name: "سماوي", family: "blue", img: "chiffon-sky", sheer: 4, weight: 1, grip: 2, under: "الأحسن تلبسي تحتها بندانة", care: "غسيل يدوي بمية باردة وتنشر من غير عصر. المكواة على أقل حرارة." }, { name: "موف", family: "purple", img: "chiffon-mauve" } ] },
   { id: "satin-plain", name: "ساتان سهرة", fabric: "satin", print: false, price: 290, size: "180 × 70 سم",
     desc: "ساتان سادة بلمعة هادية للمناسبات.",
-    colors: [ { name: "زمردي", family: "green", img: "satin-emerald" }, { name: "شامبين", family: "beige", img: "satin-champagne" }, { name: "وردي", family: "pink", img: "satin-rose" } ] },
+    colors: [ { name: "زمردي", family: "green", img: "satin-emerald" }, { name: "شامبين", family: "beige", img: "satin-champagne", sheer: 1, weight: 4, grip: 1, under: "الأحسن تلبسي تحتها بندانة عشان ماتتزحلقش", care: "غسيل يدوي بمية باردة لوحدها. المكواة من الضهر على أقل حرارة." }, { name: "وردي", family: "pink", img: "satin-rose" } ] },
   { id: "garden", name: "طرحة جنينة", fabric: "cotton", print: true, price: 260, size: "180 × 70 سم", isNew: true,
     desc: "ورد صغير على أرضية فاتحة، خفيفة على العين وسهلة التنسيق.",
     colors: [ { name: "ليلكي", family: "purple", img: "garden-lilac" }, { name: "وردي", family: "pink", img: "garden-pink" } ] },
   { id: "cotton-plain", name: "قطن يومي", fabric: "cotton", print: false, price: 170, size: "180 × 80 سم",
     desc: "قطن سادة مريح لليوم الطويل.",
-    colors: [ { name: "توتي", family: "red", img: "cotton-berry" }, { name: "رملي", family: "beige", img: "cotton-sand" }, { name: "رمادي", family: "dark", img: "cotton-grey" }, { name: "أسود", family: "dark", img: "cotton-black" } ] },
+    colors: [ { name: "توتي", family: "red", img: "cotton-berry" }, { name: "رملي", family: "beige", img: "cotton-sand", sheer: 1, weight: 3, grip: 5, under: "مش محتاجة بندانة", care: "غسالة على برنامج هادي بمية باردة. المكواة على حرارة متوسطة." }, { name: "رمادي", family: "dark", img: "cotton-grey" }, { name: "أسود", family: "dark", img: "cotton-black" } ] },
   { id: "dots", name: "كريب منقط", fabric: "crepe", print: true, price: 240, size: "180 × 70 سم",
     desc: "نقط صغيرة على كريب مطفي.",
     colors: [ { name: "كحلي", family: "blue", img: "dots-navy" }, { name: "وردي", family: "pink", img: "dots-rose" } ] },
   { id: "crepe-plain", name: "كريب سادة", fabric: "crepe", print: false, price: 210, size: "180 × 70 سم",
     desc: "كريب ثابت على الراس ومناسب للشغل.",
-    colors: [ { name: "نبيتي", family: "red", img: "crepe-wine" }, { name: "كحلي", family: "blue", img: "crepe-navy" }, { name: "بينك هادي", family: "pink", img: "crepe-blush" } ] },
+    colors: [ { name: "نبيتي", family: "red", img: "crepe-wine", sheer: 2, weight: 3, grip: 4, under: "البندانة اختيارية", care: "غسيل يدوي أو برنامج هادي. المكواة على حرارة هادية من الضهر." }, { name: "كحلي", family: "blue", img: "crepe-navy" }, { name: "بينك هادي", family: "pink", img: "crepe-blush" } ] },
   { id: "stripe", name: "قطن مقلم", fabric: "cotton", print: true, price: 230, size: "180 × 80 سم",
     desc: "خطوط عريضة ورفيعة على أرضية عاجي.",
     colors: [ { name: "سماوي", family: "blue", img: "stripe-sky" }, { name: "وردي", family: "pink", img: "stripe-blush" } ] }
